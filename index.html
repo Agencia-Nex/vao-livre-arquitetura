@@ -697,5 +697,37 @@ bm.onclick=function(){menu(true)};$('button',gv).onclick=function(){menu(false,1
 cel.addEventListener('change',function(){menu(false);vao()});
 })();
 </script>
+<!-- nex-medicao:inicio -->
+<style>.nexck{position:fixed;left:max(16px,env(safe-area-inset-left,0px));right:88px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;max-width:440px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px;background:#fff;color:#16151a;border:1px solid #e3e1dc;border-radius:20px;box-shadow:0 12px 32px -12px rgba(0,0,0,.3);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-align:left;letter-spacing:normal;text-transform:none}
+.nexck p{margin:0;flex:1 1 240px;color:inherit;font:inherit}.nexck a{color:inherit;text-decoration:underline}.nexck div{display:flex;gap:8px}
+.nexck button{font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;border-radius:999px;padding:0 16px;min-height:40px;cursor:pointer;border:1px solid #cfccc5;background:#fff;color:#16151a;text-transform:none;letter-spacing:normal}.nexck button.s{background:#16151a;border-color:#16151a;color:#fff}
+.nexck button:focus-visible,.nexck a:focus-visible{outline:2px solid #3a2bff;outline-offset:2px}
+@media(max-width:520px){.nexck{left:12px;right:80px}}</style>
+<script>
+window.NEX_MED={gtm:'GTM-PZGFWHJN',ga4:'G-RTB37NF6Z0',cf:'__CF__',privacidade:''};
+/* Medição Nex: Cloudflare (sem cookies) sempre; Google Analytics + Tag Manager só com consentimento (LGPD) e nunca para robôs */
+(function(w,d){var c=w.NEX_MED,K='nex-consent',ok=false,n=w.navigator,ua=n.userAgent||'';
+var robo=!!n.webdriver||/bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|phantom|puppeteer|playwright|selenium|python|curl|wget|facebookexternalhit|whatsapp|preview/i.test(ua)||!n.languages||!n.languages.length||screen.width<200;
+function st(v){try{if(v===undefined)return localStorage.getItem(K);v?localStorage.setItem(K,v):localStorage.removeItem(K)}catch(e){}}
+function js(src,at){var s=d.createElement('script');s.async=true;s.src=src;if(at)for(var k in at)s.setAttribute(k,at[k]);d.head.appendChild(s)}
+function load(){if(ok||robo)return;ok=true;w.dataLayer=w.dataLayer||[];w.gtag=w.gtag||function(){dataLayer.push(arguments)};
+ gtag('consent','default',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});
+ if(c.ga4){gtag('js',new Date());gtag('config',c.ga4);js('https://www.googletagmanager.com/gtag/js?id='+c.ga4)}
+ if(c.gtm){dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});js('https://www.googletagmanager.com/gtm.js?id='+c.gtm)}}
+w.nexT=function(e,p){if(!ok)return;p=p||{};gtag('event',e,p);if(e==='generate_lead'){var o={event:'nex_contato'};for(var k in p)o['nex_'+k]=p[k];dataLayer.push(o)}};
+function onde(a){var s=a.closest&&a.closest('section[id],header[id],footer,nav,aside[id],form[id]');return s?(s.id||s.tagName.toLowerCase()):'botao_flutuante'}
+function contato(h,a){var m=/wa\.me\/|api\.whatsapp\.com/.test(h)?'whatsapp':/^tel:/.test(h)?'telefone':/^mailto:/.test(h)?'email':'';if(m)nexT('generate_lead',{method:m,location:a?onde(a):'formulario'});return m}
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';
+ if(!contato(h,a)&&/agencia-nex\.github\.io\//.test(a.href)&&a.host!==location.host)nexT('project_visit',{project:a.href.split('/')[3]||''})},true);
+var wo=w.open;w.open=function(u){try{if(u)contato(String(u),null)}catch(e){}return wo.apply(w,arguments)};
+function aviso(){if(robo||d.getElementById('nexck'))return;var b=d.createElement('div');b.id='nexck';b.className='nexck';b.setAttribute('role','region');b.setAttribute('aria-label','Aviso de cookies');
+ b.innerHTML='<p>Usamos cookies para contar as visitas e saber quais botões ajudam mais.'+(c.privacidade?' <a href="'+c.privacidade+'">Saiba mais</a>':'')+'</p><div><button type="button" data-c="denied">Recusar</button><button type="button" class="s" data-c="granted">Aceitar</button></div>';
+ b.addEventListener('click',function(e){var v=e.target.getAttribute&&e.target.getAttribute('data-c');if(!v)return;st(v);b.remove();if(v==='granted')load()});d.body.appendChild(b)}
+function ini(){if(c.cf&&c.cf.indexOf('__')<0&&!robo)js('https://static.cloudflareinsights.com/beacon.min.js',{defer:'','data-cf-beacon':'{"token":"'+c.cf+'"}'});
+ var v=st();if(v==='granted')load();else if(v!=='denied')aviso();
+ [].forEach.call(d.querySelectorAll('[data-nex-cookies],[data-cookie-prefs],#ckPref'),function(b){b.hidden=false;b.addEventListener('click',function(e){e.preventDefault();st(null);aviso()})})}
+d.readyState==='loading'?d.addEventListener('DOMContentLoaded',ini):ini()})(window,document);
+</script>
+<!-- nex-medicao:fim -->
 </body>
 </html>
